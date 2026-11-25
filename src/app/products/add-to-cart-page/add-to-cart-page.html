@@ -1,0 +1,93 @@
+<div *ngIf="cartData.length === 0">
+    <p>No products Data Available</p>
+</div>
+
+<div class="product-container" *ngIf="cartData.length > 0">
+    <div class="product-card" *ngFor="let product of cartData">
+        <svg viewBox="0 0 24 24" class="wishlist-icon" [class.active]="product.isWishlisted" title="Add to Wishlist">
+            <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+
+        <span class="badge">Category : {{ product.category }}</span>
+        <p class="brand">Brand : {{ product.brand_name }}</p>
+        <h2>{{ product.product_name }}</h2>
+        <p class="description">Description : {{ product.description }}</p>
+
+        <div class="price-box">
+            <span class="price">Price : ₹{{ product.product_price }}</span>
+            <span class="mrp">MRP: <s>₹{{ product.product_mrp }}</s></span>
+        </div>
+        <p class="stock">In Stock: {{ product.product_quantity }} units</p>
+        <h4>Key Features:</h4>
+        <ul>
+            <li *ngFor="let point of product.bullet_points">
+                {{ point }}
+            </li>
+        </ul>
+
+        <div class="qty-box">
+            <button type="button" class="qty-btn" (click)="decreaseQuality(product)">-</button>
+            <span class="qty-number">{{ product.Quality || 1 }}</span>
+            <button type="button" class="qty-btn" (click)="increaseQuality(product)">+</button>
+        </div>
+
+        <div class="action-buttons">
+            <button type="button" class="btn-buy" (click)="deleteData(product.product_id)">Remove</button>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Checkout Bar -->
+<div class="checkout-bar" *ngIf="cartData.length > 0">
+    <div class="total-section">
+        <span class="total-label">Total Amount:</span>
+        <span class="total-amount">₹{{ getTotalAmount() }}</span>
+    </div>
+    <button type="button" class="btn-buy-now" (click)="openOrderPopup()">
+        Buy Now
+    </button>
+</div>
+
+
+<div class="transparent-backdrop" *ngIf="isModalOpen" (click)="closeModal()">
+    <div class="popup-card" (click)="$event.stopPropagation()">
+        <div class="popup-header">
+            <h2>Delivery Details</h2>
+            <button type="button" class="close-btn" (click)="closeModal()">&times;</button>
+        </div>
+
+        <form #orderForm="ngForm" (ngSubmit)="onSubmit(orderForm)">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text" name="userEmail" [(ngModel)]="orderDetails.userEmail" placeholder="Enter your name"
+                    required />
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" name="phoneNumber" [(ngModel)]="orderDetails.phoneNumber"
+                    placeholder="10-digit mobile number" pattern="^[0-9]{10}$" required />
+            </div>
+
+            <div class="form-group">
+                <label>Pin Code</label>
+                <input type="text" name="Pincode" [(ngModel)]="orderDetails.Pincode" placeholder="Enter Pincode"
+                    pattern="^[0-9]{5}$" required />
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea name="addressLine" [(ngModel)]="orderDetails.addressLine" rows="3"
+                    placeholder="Enter full delivery address" required></textarea>
+            </div>
+
+            <div class="popup-actions">
+                <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+                <button type="submit" class="btn-submit" [disabled]="orderForm.invalid || isSubmitting">
+                    {{ isSubmitting ? 'Ordering...' : 'Submit Order' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

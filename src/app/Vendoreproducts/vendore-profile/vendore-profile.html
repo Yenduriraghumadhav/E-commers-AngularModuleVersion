@@ -1,0 +1,42 @@
+<div class="profile-card" *ngIf="detailsss as vendor">
+  <div class="profile-header">
+    <div>
+      <h3>VendorName : {{ vendor.vendore_name }}</h3>
+      <span class="badge">{{ vendor.vendore_name }}</span>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <div class="info-item">
+      <span class="label">Email :</span>
+      <span class="value">{{ vendor.vendore_email }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Mobile Number :</span>
+      <span class="value">{{ vendor.vendore_mobileNumber }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Country :</span>
+      <span class="value">{{ vendor.vendore_country }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Pincode :</span>
+      <span class="value">{{ vendor.vendore_pincode }}</span>
+    </div>
+
+    <div class="info-item full-width">
+      <span class="label">Address :</span>
+      <span class="value">{{ vendor.vendore_address }}</span>
+    </div>
+
+    <div class="info-item full-width">
+      <span class="label">SellerID :</span>
+      <span class="value">{{ vendor.seller_id }}</span>
+    </div>
+  </div>
+</div>
+
+<p *ngIf="!detailsss">Loading vendor details...</p>

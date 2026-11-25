@@ -1,0 +1,85 @@
+<div class="container mt-4">
+  <h3>Add New Product</h3>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    
+    <div class="mb-3">
+      <label class="form-label">Product Name</label>
+      <input type="text" class="form-control" formControlName="product_name" placeholder="Enter product name">
+      <small class="text-danger" *ngIf="productForm.get('product_name')?.touched && productForm.get('product_name')?.invalid">
+        Product name is required (min 2 characters).
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Brand Name</label>
+      <input type="text" class="form-control" formControlName="brand_name" placeholder="Enter brand name">
+      <small class="text-danger" *ngIf="productForm.get('brand_name')?.touched && productForm.get('brand_name')?.invalid">
+        Brand name is required.
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <select class="form-select" formControlName="category">
+        <option value="" disabled>Select a category</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <small class="text-danger" *ngIf="productForm.get('category')?.touched && productForm.get('category')?.invalid">
+        Please select a category.
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" rows="3" formControlName="description" placeholder="Product details..."></textarea>
+      <small class="text-danger" *ngIf="productForm.get('description')?.touched && productForm.get('description')?.invalid">
+        Description is required (min 10 characters).
+      </small>
+    </div>
+
+    <div class="mb-3" formArrayName="bullet_points">
+      <label class="form-label">Bullet Points</label>
+      <div *ngFor="let point of bulletPoints.controls; let i = index" class="input-group mb-2">
+        <input type="text" class="form-control" [formControlName]="i" placeholder="Feature highlight {{ i + 1 }}">
+        <button type="button" class="btn btn-outline-danger" (click)="removeBulletPoint(i)" [disabled]="bulletPoints.length === 1">
+          Remove
+        </button>
+      </div>
+      <button type="button" class="btn btn-sm btn-secondary" (click)="addBulletPoint()">
+        + Add Bullet Point
+      </button>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Selling Price</label>
+        <input type="number" class="form-control" formControlName="product_price" placeholder="0.00">
+        <small class="text-danger" *ngIf="productForm.get('product_price')?.touched && productForm.get('product_price')?.invalid">
+          Enter a valid price.
+        </small>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Product MRP</label>
+        <input type="number" class="form-control" formControlName="product_mrp" placeholder="0.00">
+        <small class="text-danger" *ngIf="productForm.get('product_mrp')?.touched && productForm.get('product_mrp')?.invalid">
+          Enter a valid MRP.
+        </small>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Stock Quantity</label>
+        <input type="number" class="form-control" formControlName="product_quantity" placeholder="0">
+        <small class="text-danger" *ngIf="productForm.get('product_quantity')?.touched && productForm.get('product_quantity')?.invalid">
+          Enter a valid quantity.
+        </small>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Saving...' : 'Save Product' }}
+    </button>
+
+  </form>
+</div>
