@@ -20,6 +20,7 @@ export class VendorePersonalDetailsApis {
         return this.http.get(`${this.baseUrl}/vendorePersonalDetails`, {params : param, withCredentials : true}).pipe(
             catchError((error : HttpErrorResponse) => {
                 if(error.status === 401 || error.status === 422){
+                    this.authFile.vendoreLogout();
                     this.router.navigate(["/vendorLogin"]);
 
                 }

@@ -6,4 +6,14 @@ import { Component } from '@angular/core';
   styleUrl: './vendore-navbar.css',
   templateUrl: './vendore-navbar.html',
 })
-export class VendoreNavbar {}
+export class VendoreNavbar {
+  isMenuOpen = false;
+
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen = false;
+  }
+}

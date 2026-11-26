@@ -23,6 +23,7 @@ import { UserNavbar } from './products/user-navbar/user-navbar';
 import { CommonModule } from '@angular/common';
 import { VendoreMultipuleAddingProducts } from './Vendoreproducts/vendore-multipule-adding-products/vendore-multipule-adding-products';
 import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
+import { VendoreDashboard } from './Vendoreproducts/vendore-dashboard/vendore-dashboard';
 
 @NgModule({
   declarations: [
@@ -39,6 +40,7 @@ import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
     UserNavbar,
     VendoreMultipuleAddingProducts,
     VendoreNavbar,
+    VendoreDashboard,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule, CommonModule],
   providers: [

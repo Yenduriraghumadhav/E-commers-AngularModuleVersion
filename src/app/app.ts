@@ -8,6 +8,6 @@ import { AthenticationServices } from './services/athentication.services';
   templateUrl: './app.html',
 })
 export class App {
-  constructor(private authService : AthenticationServices){}
+  constructor(public readonly authService: AthenticationServices) {}
   protected readonly title = signal('store-module-app');
 }

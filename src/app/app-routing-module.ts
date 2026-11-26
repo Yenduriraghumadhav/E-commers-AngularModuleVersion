@@ -11,6 +11,8 @@ import { WishListPage } from './products/wish-list-page/wish-list-page';
 import { Userprofile } from './products/userprofile/userprofile';
 import { OrderTracking } from './products/order-tracking/order-tracking';
 import { VendoreMultipuleAddingProducts } from './Vendoreproducts/vendore-multipule-adding-products/vendore-multipule-adding-products';
+import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
+import { VendoreDashboard } from './Vendoreproducts/vendore-dashboard/vendore-dashboard';
 // import { UserNavbar } from './products/user-navbar/user-navbar';
 
 const routes: Routes = [
@@ -67,7 +69,14 @@ const routes: Routes = [
   // --------------------------------------vendore pages---------------------------------------------------: 
 
   {
-    path: "vendorProducts",
+    path : "dashboard",
+    component : VendoreDashboard,
+    canActivate : [AuthGuard],
+    data : { role : "vendor"}
+  },
+
+  {
+    path: "singleProduct",
     component: VendoreproductList,
     canActivate: [AuthGuard],
     data: { role: "vendor" }
@@ -85,7 +94,14 @@ const routes: Routes = [
     component: VendoreMultipuleAddingProducts,
     canActivate: [AuthGuard],
     data: { role: "vendor" }
-  }
+  },
+
+  // {
+  //   path: "vendorNavbar",
+  //   component: VendoreNavbar,
+  //   canActivate: [AuthGuard],
+  //   data: { role: "vendor" }
+  // }
 ];
 
 @NgModule({

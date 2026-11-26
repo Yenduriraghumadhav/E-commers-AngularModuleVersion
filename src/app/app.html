@@ -1,4 +1,7 @@
-<app-user-navbar *ngIf="authService.isLoggedIn$ | async"> </app-user-navbar>
+<ng-container *ngIf="authService.role$ | async as role">
+  <app-user-navbar *ngIf="role === 'user'"></app-user-navbar>
+  <app-vendore-navbar *ngIf="role === 'vendor'"></app-vendore-navbar>
+</ng-container>
 
 <main class="page-content">
   <router-outlet></router-outlet>
