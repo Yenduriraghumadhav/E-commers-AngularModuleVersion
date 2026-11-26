@@ -78,3 +78,30 @@ button[type='submit']:disabled {
   background-color: #93c5fd;
   cursor: not-allowed;
 }
+
+.creatAccount{
+  text-align: center;
+}
+
+.forgot{
+  text-align: end;
+  color: rgb(255, 98, 0);
+  cursor: pointer;
+}
+
+.forgot:hover{
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.register{
+  color: rgb(255, 21, 0);
+  cursor: pointer;
+}
+
+.register:hover{
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}

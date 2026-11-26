@@ -11,8 +11,12 @@ import { WishListPage } from './products/wish-list-page/wish-list-page';
 import { Userprofile } from './products/userprofile/userprofile';
 import { OrderTracking } from './products/order-tracking/order-tracking';
 import { VendoreMultipuleAddingProducts } from './Vendoreproducts/vendore-multipule-adding-products/vendore-multipule-adding-products';
-import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
 import { VendoreDashboard } from './Vendoreproducts/vendore-dashboard/vendore-dashboard';
+import { UserSignUp } from './Athentication/user-sign-up/user-sign-up';
+import { UserForgotpassword } from './Athentication/user-forgotpassword/user-forgotpassword';
+import { VendorForgotpassword } from './Athentication/vendor-forgotpassword/vendor-forgotpassword';
+import { VendorSignUp } from './Athentication/vendor-sign-up/vendor-sign-up';
+// import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
 // import { UserNavbar } from './products/user-navbar/user-navbar';
 
 const routes: Routes = [
@@ -21,6 +25,10 @@ const routes: Routes = [
 
   { path: "userLogin", component: UserAthentication },
   { path: "vendorLogin", component: VendoreAthentication },
+  { path: "userSignup", component: UserSignUp },
+  { path : "vendoSignup", component : VendorSignUp},
+  { path : "userForgotpassword", component : UserForgotpassword},
+  { path : "vendorForgotpassword", component : VendorForgotpassword},
 
   // ------------------------------------user pages-----------------------------------------------------: 
 
@@ -69,10 +77,10 @@ const routes: Routes = [
   // --------------------------------------vendore pages---------------------------------------------------: 
 
   {
-    path : "dashboard",
-    component : VendoreDashboard,
-    canActivate : [AuthGuard],
-    data : { role : "vendor"}
+    path: "dashboard",
+    component: VendoreDashboard,
+    canActivate: [AuthGuard],
+    data: { role: "vendor" }
   },
 
   {

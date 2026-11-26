@@ -1,4 +1,7 @@
 <div class="profile-card" *ngIf="detailsss as vendor">
+  <div class="signoutbutton">
+    <button class="outbtn" (click)="logigLout()">SignOut</button>
+  </div>
   <div class="profile-header">
     <div>
       <h3>VendorName : {{ vendor.vendore_name }}</h3>

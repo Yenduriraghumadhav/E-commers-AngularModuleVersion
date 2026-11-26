@@ -78,3 +78,30 @@ button[type='submit']:disabled {
   background-color: #93c5fd;
   cursor: not-allowed;
 }
+
+.vendorForgot {
+  text-align: end;
+  color: rgb(255, 98, 0);
+  cursor: pointer;
+}
+
+.vendorForgot:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.parentforgot {
+  text-align: center;
+}
+
+.vendorregister {
+  color: rgb(255, 21, 0);
+  cursor: pointer;
+}
+
+.vendorregister:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}

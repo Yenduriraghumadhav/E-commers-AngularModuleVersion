@@ -44,4 +44,12 @@ export class UserAthentication {
     })
   }
 
+  forgotPassword() : void{
+    this.router.navigate(["/userForgotpassword"]);
+  }
+
+  registerhasuser() : void{
+    this.router.navigate(["/userSignup"]);
+  }
+
 }

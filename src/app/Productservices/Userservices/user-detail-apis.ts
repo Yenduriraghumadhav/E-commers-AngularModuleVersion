@@ -4,20 +4,20 @@ import { Router } from "@angular/router";
 import { catchError, Observable, throwError } from "rxjs";
 import { HttpClient, HttpErrorResponse, HttpParams } from "@angular/common/http";
 
-export class UserDetails {
-    first_name: string = '';
-    last_name: string = '';
-    phone_number: string = '';
-    address: string = '';
-    pincode: string = '';
-    userEmail: string = '';
-    password: string = '';
-    country: string = 'IN';
-    Renter_Password: string = '';
-    Gender: string = '';
-    step?: 'send_otp' | 'verify_otp';
-    otp?: string;
-}
+// export class UserDetails {
+//     first_name: string = '';
+//     last_name: string = '';
+//     phone_number: string = '';
+//     address: string = '';
+//     pincode: string = '';
+//     userEmail: string = '';
+//     password: string = '';
+//     country: string = 'IN';
+//     Renter_Password: string = '';
+//     Gender: string = '';
+//     step?: 'send_otp' | 'verify_otp';
+//     otp?: string;
+// }
 
 @Injectable({
     providedIn: "root"
@@ -47,9 +47,9 @@ export class UserDetailApis {
         )
     }
 
-    sendOtp(user: UserDetails): Observable<any> {
-        const payload: UserDetails = {
-            ...user,
+    sendOtp(userDetails : any): Observable<any> {
+        const payload = {
+            ...userDetails,
             step: 'send_otp'
         };
         return this.http.post(`${this.baseUrl}/usersDetails`, payload).pipe(
@@ -63,9 +63,9 @@ export class UserDetailApis {
         )
     }
 
-    verifyAndRegister(user: UserDetails): Observable<any> {
-        const payload: UserDetails = {
-            ...user,
+    verifyAndRegister(userDetails : any): Observable<any> {
+        const payload= {
+            ...userDetails,
             step: 'verify_otp'
         };
         return this.http.post(`${this.baseUrl}/usersDetails`, payload, {

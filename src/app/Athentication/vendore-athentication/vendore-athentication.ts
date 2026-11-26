@@ -34,4 +34,12 @@ export class VendoreAthentication {
       }
     })
   }
+
+  vendorForgot(): void{
+    this.routes.navigate(["/vendorForgotpassword"]);
+  }
+
+  registerhasvendor(): void{
+    this.routes.navigate(["/vendoSignup"]);
+  }
 }

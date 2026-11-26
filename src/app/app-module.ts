@@ -24,6 +24,10 @@ import { CommonModule } from '@angular/common';
 import { VendoreMultipuleAddingProducts } from './Vendoreproducts/vendore-multipule-adding-products/vendore-multipule-adding-products';
 import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
 import { VendoreDashboard } from './Vendoreproducts/vendore-dashboard/vendore-dashboard';
+import { UserSignUp } from './Athentication/user-sign-up/user-sign-up';
+import { VendorSignUp } from './Athentication/vendor-sign-up/vendor-sign-up';
+import { UserForgotpassword } from './Athentication/user-forgotpassword/user-forgotpassword';
+import { VendorForgotpassword } from './Athentication/vendor-forgotpassword/vendor-forgotpassword';
 
 @NgModule({
   declarations: [
@@ -41,6 +45,10 @@ import { VendoreDashboard } from './Vendoreproducts/vendore-dashboard/vendore-da
     VendoreMultipuleAddingProducts,
     VendoreNavbar,
     VendoreDashboard,
+    UserSignUp,
+    VendorSignUp,
+    UserForgotpassword,
+    VendorForgotpassword,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule, CommonModule],
   providers: [

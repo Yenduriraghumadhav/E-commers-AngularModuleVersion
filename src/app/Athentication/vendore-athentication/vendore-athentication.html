@@ -22,10 +22,18 @@
       />
     </div>
 
+    <div class="vendorForgot" (click)="vendorForgot()">  
+      <p>ForgotPassword?</p>
+    </div>
+
     <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
 
     <button type="submit" [disabled]="loginForm.invalid || loading">
       {{ loading ? 'Logging in...' : 'Login' }}
     </button>
+
+    <div class="parentforgot">
+      <p>Don't have account yet? <span class="vendorregister" (click)="registerhasvendor()"> Register here </span></p>
+    </div>
   </form>
 </div>

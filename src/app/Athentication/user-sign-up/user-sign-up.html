@@ -1,0 +1,64 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label for="first_name">Full Name</label>
+    <input id="first_name" type="text" formControlName="first_name" placeholder="Jane Doe" />
+  </div>
+
+  <div>
+    <label for="last_name">Full Name</label>
+    <input id="last_name" type="text" formControlName="last_name" placeholder="le" />
+  </div>
+
+  <div>
+    <label for="userEmail">Email Address</label>
+    <input id="userEmail" type="email" formControlName="userEmail" placeholder="jane@example.com" />
+  </div>
+
+  <div>
+    <label for="phone_number">Phone Number</label>
+    <input id="phone_number" type="tel" formControlName="phone_number" placeholder="+91 98765 43210" />
+  </div>
+
+  <div>
+    <label for="Gender">Gender</label>
+    <select id="Gender" formControlName="Gender">
+      <option value="" disabled>Select gender</option>
+      <option *ngFor="let g of genders" [value]="g">{{ g }}</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="address">Address</label>
+    <input id="address" type="text" formControlName="address" placeholder="Hyderabad" />
+  </div>
+
+  <div>
+    <label for="pincode">Postal / ZIP Code</label>
+    <input id="pincode" type="text" formControlName="pincode" placeholder="500001" />
+  </div>
+
+  <div>
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" placeholder="Min 8 characters" />
+  </div>
+
+  <div>
+    <label for="Renter_Password">Renter_Password</label>
+    <input id="Renter_Password" type="password" formControlName="Renter_Password" placeholder="Renter same Password" />
+  </div>
+
+  <button type="button" (click)="onReset()">Reset</button>
+  <button type="submit">Submit</button>
+</form>
+
+<div class="action-backdrop" *ngIf="showActionBox">
+  <div class="transparent-box" role="dialog" aria-modal="true">
+    <input
+      type="text"
+      [(ngModel)]="userInputvalue"
+      placeholder="Enter value"
+    />
+    <button type="button" (click)="onConfirmAction()">Confirm</button>
+  </div>
+</div>

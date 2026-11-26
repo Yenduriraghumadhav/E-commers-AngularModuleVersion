@@ -9,6 +9,18 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+.signoutbutton{
+  text-align: end;
+}
+
+.outbtn{
+  background-color: rgb(255, 0, 0);
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  width: 100px;
+}
+
 .profile-header {
   display: flex;
   justify-content: space-between;

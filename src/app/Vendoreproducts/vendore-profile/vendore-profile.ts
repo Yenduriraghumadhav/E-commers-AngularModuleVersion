@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { VendorePersonalDetailsApis } from '../../vendoreProductServices/vendorePersonalDetails/vendore-personal-details-apis';
+import { AthenticationServices } from '../../services/athentication.services';
 
 
 @Component({
@@ -13,7 +14,7 @@ export class VendoreProfile implements OnInit {
   lazyLoading : boolean = true;
   errorMessage : string = "";
 
-  constructor(private vendoreDetailsAPI : VendorePersonalDetailsApis, private crf : ChangeDetectorRef){}
+  constructor(private vendoreDetailsAPI : VendorePersonalDetailsApis, private crf : ChangeDetectorRef, private authfile : AthenticationServices){}
 
   ngOnInit(): void {
     this.vendorePersonalDetails();
@@ -33,6 +34,17 @@ export class VendoreProfile implements OnInit {
         this.lazyLoading = false;
         // console.log("error :",error);
         this.errorMessage = error;
+      })
+    })
+  }
+
+  logigLout() : void{
+    this.authfile.vendoreLogout().subscribe({
+      next : ((response) =>{
+        console.log("response : ",response);
+      }),
+      error : ((error) => {
+        console.log("error : ",error);
       })
     })
   }
