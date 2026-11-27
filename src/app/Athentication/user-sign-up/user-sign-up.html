@@ -30,7 +30,18 @@
 
   <div>
     <label for="address">Address</label>
-    <input id="address" type="text" formControlName="address" placeholder="Hyderabad" />
+    <input id="address" type="text" formControlName="address" placeholder="Address" />
+  </div>
+
+  <div>
+    <label for="country">country</label>
+    <select id="country" formControlName="country">
+      <option value="">select country</option>
+      <option value="IN">India</option>
+      <option value="US">United States</option>
+      <option value="UK">United Kingdom</option>
+    </select>
+    <!-- <input id="country" type="text" formControlName="country" placeholder="country" /> -->
   </div>
 
   <div>

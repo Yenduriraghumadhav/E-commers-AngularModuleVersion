@@ -27,7 +27,12 @@ export class AuthInterceptor implements HttpInterceptor {
     return next.handle(jwtTokenHandiler).pipe(
       catchError((error: HttpErrorResponse) => {
         console.error('INTERCEPTOR CAUGHT ERROR -> URL:', request.url, 'Status:', error.status, 'Message:', error.error);
-        if (error.status === 401 || error.status === 422 && !request.url.includes("/userLogin")) {
+        const isVendorPasswordResetRequest =
+          request.url.includes('/vendoreForgotPassword') ||
+          request.url.includes('/vendorOtp') ||
+          request.url.includes('/vendorResetPassword');
+
+        if ((error.status === 401 || error.status === 422) && !isVendorPasswordResetRequest) {
           console.trace('REDIRECTING TO /userLogin FROM INTERCEPTOR');
           const role = localStorage.getItem("role");
           if (role === "user") {

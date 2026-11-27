@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { AthenticationServices } from '../../services/athentication.services';
 import { UserDetailApis } from '../../Productservices/Userservices/user-detail-apis';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { validate } from '@angular/forms/signals';
+import { Router } from '@angular/router';
 
 export interface UserFormModel {
   first_name: FormControl<string>;
@@ -13,6 +15,7 @@ export interface UserFormModel {
   pincode: FormControl<string>;
   password: FormControl<string>;
   Renter_Password: FormControl<string>;
+  country : FormControl<string>;
 }
 
 @Component({
@@ -30,10 +33,11 @@ export class UserSignUp {
     first_name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     last_name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     userEmail: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
-    phone_number: new FormControl('', { nonNullable: true }),
+    phone_number: new FormControl('', { nonNullable: true, validators : [Validators.required]}),
     Gender: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    address: new FormControl('', { nonNullable: true }),
-    pincode: new FormControl('', { nonNullable: true }),
+    address: new FormControl('', { nonNullable: true, validators : [Validators.required] }),
+    pincode: new FormControl('', { nonNullable: true, validators : [Validators.required] }),
+    country : new FormControl("",{nonNullable : true, validators : [Validators.required]}),
     password: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(8)]
@@ -45,7 +49,7 @@ export class UserSignUp {
   });
 
 
-  constructor(private userDetailsFiles: UserDetailApis, private authfile: AthenticationServices) { }
+  constructor(private userDetailsFiles: UserDetailApis, private authfile: AthenticationServices, private router : Router) { }
 
 
 
@@ -54,10 +58,10 @@ export class UserSignUp {
       this.userForm.markAllAsTouched();
       return;
     }
-    console.log('Form Value:', this.userForm.getRawValue());
+    // console.log('Form Value:', this.userForm.getRawValue());
     const formData = this.userForm.getRawValue();
 
-    console.log("formdta : ", formData);
+    // console.log("formdta : ", formData);
 
     this.userDetailsFiles.sendOtp(formData).subscribe({
       next: ((response) => {
@@ -72,10 +76,6 @@ export class UserSignUp {
   }
   
   onConfirmAction(): void {
-    if (this.userForm.invalid) {
-      this.userForm.markAllAsTouched();
-      return;
-    }
     const formData = this.userForm.getRawValue();
     const otp = this.userInputvalue.trim();
     const payload = {
@@ -86,6 +86,7 @@ export class UserSignUp {
     this.userDetailsFiles.verifyAndRegister(payload).subscribe({
       next : ((response) => {
         console.log("response :",response);
+        this.router.navigate(["/userLogin"]);
       }),
       error : ((error) => {
         console.log("error :",error);
