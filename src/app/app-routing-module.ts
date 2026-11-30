@@ -16,6 +16,7 @@ import { UserSignUp } from './Athentication/user-sign-up/user-sign-up';
 import { UserForgotpassword } from './Athentication/user-forgotpassword/user-forgotpassword';
 import { VendorForgotpassword } from './Athentication/vendor-forgotpassword/vendor-forgotpassword';
 import { VendorSignUp } from './Athentication/vendor-sign-up/vendor-sign-up';
+import { VendorBussinesDetails } from './VendoreproductsComponents/vendor-bussines-details/vendor-bussines-details';
 // import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
 // import { UserNavbar } from './products/user-navbar/user-navbar';
 
@@ -104,12 +105,12 @@ const routes: Routes = [
     data: { role: "vendor" }
   },
 
-  // {
-  //   path: "vendorNavbar",
-  //   component: VendoreNavbar,
-  //   canActivate: [AuthGuard],
-  //   data: { role: "vendor" }
-  // }
+  {
+    path : "bussines_feilds",
+    component : VendorBussinesDetails,
+    canActivate : [AuthGuard],
+    data : { role : "vendor"}
+  },
 ];
 
 @NgModule({
