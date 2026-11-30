@@ -50,7 +50,7 @@ laststepverification(newpassword : string) : void {
   this.forgotapis.resetforgotPassword(newpassword).subscribe({
     next: ((response) => {
       console.log("response : ", response);
-      this.router.navigate(["/vendorLogin"])
+      this.router.navigate(["/vendorLogin"]);
     }),
     error: ((error) => {
       console.log("error : ", error);

@@ -1,0 +1,150 @@
+<div class="vendor-excel-page">
+    <div class="vendor-excel-container">
+        <div class="excel-page-header">
+            <div class="header-icon">📊</div>
+            <div>
+                <h1>Bulk Product Upload</h1>
+                <p>Add multiple products quickly using an Excel file</p>
+            </div>
+        </div>
+
+        <div class="excel-card">
+            <div class="excel-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h2>Download the Excel Template</h2>
+                    <p>
+                        Start by downloading our product template. The template contains all
+                        the required columns for adding your products.
+                    </p>
+
+                    <button type="button" class="download-template-btn" (click)="handleDownloadTemplate()"
+                        [disabled]="downloading">
+                        <ng-container *ngIf="downloading; else downloadText">
+                            <span class="spinner" aria-hidden="true"></span>
+                            Downloading...
+                        </ng-container>
+                        <ng-template #downloadText>
+                            <span aria-hidden="true">⬇️</span>
+                            Download Excel Template
+                        </ng-template>
+                    </button>
+
+                    <div *ngIf="message" class="status-message success-message" role="status">
+                        <span class="status-icon" aria-hidden="true">✓</span>
+                        <p>{{ message }}</p>
+                    </div>
+
+                    <div *ngIf="error" class="status-message error-message" role="alert">
+                        <span class="status-icon" aria-hidden="true">⚠</span>
+                        <p>{{ error }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-divider"></div>
+
+            <div class="excel-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h2>Fill Product Details</h2>
+                    <p>
+                        Open the downloaded Excel file and enter your product information in the
+                        appropriate columns.
+                    </p>
+
+                    <div class="instruction-box">
+                        <div class="instruction-icon" aria-hidden="true">💡</div>
+                        <div>
+                            <strong>Important</strong>
+                            <ul class="instruction-list">
+                                <li>Do not rename, reorder, or delete the column headers in the template.</li>
+                                <li>Enter your product rows directly below the existing header row.</li>
+                                <li>Follow the sample row format and data rules shown in the template.</li>
+                                <li>
+                                    <strong>Remove the sample/example product row(s)</strong> before uploading so
+                                    example data is not added as real products.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-divider"></div>
+
+            <div class="excel-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h2>Upload Your Excel File</h2>
+                    <p>Select the completed Excel file or drag and drop it below.</p>
+
+                    <div class="excel-drop-area" [class.dragging]="isDragging" [class.file-selected]="!!selectedFile"
+                        (dragover)="handleDragOver($event)" (dragleave)="handleDragLeave($event)"
+                        (drop)="handleDrop($event)" (click)="!selectedFile ? handleChooseFile() : null">
+                        <input #fileInput type="file" accept=".xlsx,.xls" (change)="handleFileChange($event)" hidden />
+
+                        <ng-container *ngIf="!selectedFile; else fileSelectedView">
+                            <div class="upload-icon">📁</div>
+                            <h3>Drag &amp; Drop your Excel file</h3>
+                            <p class="drop-or">or</p>
+
+                            <button type="button" class="choose-file-btn"
+                                (click)="$event.stopPropagation(); handleChooseFile()">
+                                Choose File
+                            </button>
+
+                            <span class="supported-files">
+                                Supported formats: .xlsx, .xls
+                                <br />
+                                Maximum size: 10 MB
+                            </span>
+                        </ng-container>
+
+                        <ng-template #fileSelectedView>
+                            <div class="selected-file">
+                                <div class="excel-file-icon">📗</div>
+                                <div class="file-details">
+                                    <h3>{{ selectedFile?.name }}</h3>
+                                    <p>{{ formatFileSize(selectedFile!.size) }}</p>
+                                </div>
+
+                                <button type="button" class="remove-file-btn"
+                                    (click)="$event.stopPropagation(); handleRemoveFile()"
+                                    aria-label="Remove selected file">
+                                    ✕
+                                </button>
+                            </div>
+                        </ng-template>
+                    </div>
+
+                    <div class="upload-actions">
+                        <button type="button" class="upload-template-btn" (click)="handleUpload()"
+                            [disabled]="!selectedFile || uploading">
+                            <ng-container *ngIf="uploading; else uploadText">
+                                <span class="spinner" aria-hidden="true"></span>
+                                Uploading...
+                            </ng-container>
+                            <ng-template #uploadText>
+                                Upload Products
+                            </ng-template>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="excel-footer-info">
+            <div>
+                <span aria-hidden="true">🔒</span>
+                <span>Your uploaded file is securely processed.</span>
+            </div>
+            <div>
+                <span aria-hidden="true">📋</span>
+                <span>Ensure all required fields and formats are completed.</span>
+            </div>
+        </div>
+    </div>
+</div>

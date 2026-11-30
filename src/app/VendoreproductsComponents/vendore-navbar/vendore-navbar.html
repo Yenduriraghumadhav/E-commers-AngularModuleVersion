@@ -1,0 +1,52 @@
+<nav class="navbar">
+  <div class="nav-brand">StoreAdmin</div>
+
+  <!-- <button
+    type="button"
+    class="menu-toggle"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="isMenuOpen"
+    aria-label="Toggle navigation menu"
+  >
+    =;
+  </button> -->
+
+  <ul class="nav-links" [class.open]="isMenuOpen">
+    <li>
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Dashboard
+      </a>
+    </li>
+    <li>
+      <a
+        routerLink="/singleProduct"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Single Product Adding
+      </a>
+    </li>
+    <li>
+      <a
+        routerLink="/MultiProductadding"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Multiple Products
+      </a>
+    </li>
+    <li>
+      <a
+        routerLink="/vendorProfile"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Profile
+      </a>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,44 @@
+<nav class="navbar">
+  <!-- Brand Logo -->
+  <div class="nav-brand">
+    <a>ShopZone</a>
+  </div>
+
+  <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle navigation">
+    ☰
+  </button>
+
+  <ul class="nav-links" [class.active]="isMenuOpen">
+    <li>
+      <a routerLink="/productsPage" routerLinkActive="active-link" (click)="closeMenu()">
+        Products
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/orderTraking" routerLinkActive="active-link" (click)="closeMenu()">
+        Order Tracking
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/wishList" routerLinkActive="active-link" (click)="closeMenu()">
+        Wishlist
+        <!-- <span class="badge" *ngIf="wishlistCount > 0">{{ wishlistCount }}</span> -->
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/addToCart" routerLinkActive="active-link" (click)="closeMenu()">
+        Add to Cart
+        <!-- <span class="badge" *ngIf="cartCount > 0">{{ cartCount }}</span> -->
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/userProfile" routerLinkActive="active-link" class="profile-btn" (click)="closeMenu()">
+        Profile
+      </a>
+    </li>
+  </ul>
+</nav>

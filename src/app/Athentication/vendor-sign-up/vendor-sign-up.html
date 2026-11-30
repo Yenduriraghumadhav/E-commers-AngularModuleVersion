@@ -1,1 +1,138 @@
-<p>vendor-sign-up works!</p>
+<form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)" novalidate>
+  <div>
+    <label for="vendore_name">Vendor Name</label>
+    <input
+      id="vendore_name"
+      name="vendore_name"
+      type="text"
+      [(ngModel)]="vendorForm.vendore_name"
+      required
+      maxlength="150"
+      #vendoreName="ngModel"
+    />
+    <small *ngIf="vendoreName.invalid && vendoreName.touched">
+      Vendor name is required.
+    </small>
+  </div>
+
+  <div>
+    <label for="vendore_email">Vendor Email</label>
+    <input
+      id="vendore_email"
+      name="vendore_email"
+      type="email"
+      [(ngModel)]="vendorForm.vendore_email"
+      required
+      email
+      #vendoreEmail="ngModel"
+    />
+    <small *ngIf="vendoreEmail.invalid && vendoreEmail.touched">
+      Enter a valid email address.
+    </small>
+  </div>
+
+  <div>
+    <label for="vendore_mobileNumber">Mobile Number</label>
+    <input
+      id="vendore_mobileNumber"
+      name="vendore_mobileNumber"
+      type="tel"
+      [(ngModel)]="vendorForm.vendore_mobileNumber"
+      required
+      minlength="7"
+      maxlength="20"
+      #vendoreMobile="ngModel"
+    />
+    <small *ngIf="vendoreMobile.invalid && vendoreMobile.touched">
+      Enter a valid mobile number.
+    </small>
+  </div>
+
+  <div>
+    <label for="vendore_country">Country</label>
+    <input
+      id="vendore_country"
+      name="vendore_country"
+      type="text"
+      [(ngModel)]="vendorForm.vendore_country"
+      required
+      maxlength="100"
+      #vendoreCountry="ngModel"
+    />
+    <small *ngIf="vendoreCountry.invalid && vendoreCountry.touched">
+      Country is required.
+    </small>
+  </div>
+
+  <div>
+    <label for="vendore_address">Address</label>
+    <textarea
+      id="vendore_address"
+      name="vendore_address"
+      rows="3"
+      [(ngModel)]="vendorForm.vendore_address"
+      required
+      maxlength="500"
+      #vendoreAddress="ngModel"
+    ></textarea>
+    <small *ngIf="vendoreAddress.invalid && vendoreAddress.touched">
+      Address is required.
+    </small>
+  </div>
+
+  <div>
+    <label for="vendore_pincode">Pincode</label>
+    <input
+      id="vendore_pincode"
+      name="vendore_pincode"
+      type="text"
+      [(ngModel)]="vendorForm.vendore_pincode"
+      required
+      minlength="3"
+      maxlength="20"
+      #vendorePincode="ngModel"
+    />
+    <small *ngIf="vendorePincode.invalid && vendorePincode.touched">
+      Pincode is required.
+    </small>
+  </div>
+
+  <div>
+    <label for="vendore_password">Password</label>
+    <input
+      id="vendore_password"
+      name="vendore_password"
+      type="password"
+      [(ngModel)]="vendorForm.vendore_password"
+      required
+      minlength="8"
+      #vendorePassword="ngModel"
+    />
+    <small *ngIf="vendorePassword.invalid && vendorePassword.touched">
+      Password must be at least 8 characters.
+    </small>
+  </div>
+
+  <div>
+    <label for="vendore_Renter_Password">Re-enter Password</label>
+    <input
+      id="vendore_Renter_Password"
+      name="vendore_Renter_Password"
+      type="password"
+      [(ngModel)]="vendorForm.vendore_Renter_Password"
+      required
+      minlength="8"
+      #vendoreRenterPassword="ngModel"
+    />
+    <small *ngIf="vendoreRenterPassword.touched && passwordsMismatch">
+      Passwords do not match.
+    </small>
+  </div>
+
+  <button type="submit" [disabled]="submitting">
+    {{ submitting ? 'Submitting...' : 'Register Vendor' }}
+  </button>
+
+  <p *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p *ngIf="successMessage">{{ successMessage }}</p>
+</form>

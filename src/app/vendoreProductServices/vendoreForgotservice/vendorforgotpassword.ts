@@ -20,7 +20,7 @@ export class Vendorforgotpassword {
        return this.http.post(`${this.baseUrl}/vendoreForgotPassword`,body).pipe(
             catchError((error : HttpErrorResponse) => {
                 if(error.status === 401 || error.status === 422){
-                    this.router.navigate(["/vendorLogin"])
+                    this.router.navigate(["/vendorLogin"]);
                 }
                 return throwError(() => error);
             })

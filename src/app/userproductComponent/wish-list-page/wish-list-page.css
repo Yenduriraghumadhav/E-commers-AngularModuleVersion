@@ -1,0 +1,170 @@
+/* Empty State Styling */
+div[ng-reflect-ng-if="true"] p,
+.empty-state {
+  text-align: center;
+  font-size: 1.15rem;
+  color: #64748b;
+  padding: 60px 20px;
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  margin: 30px auto;
+  max-width: 600px;
+}
+
+/* Responsive Product Grid */
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Individual Product Card */
+.product-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Category Badge */
+.badge {
+  align-self: flex-start;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+/* Brand & Product Title */
+.brand {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+}
+
+.product-card h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+  line-height: 1.35;
+}
+
+/* Description */
+.description {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0 0 14px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Price & MRP Box */
+.price-box {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.mrp {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Stock Indicator */
+.stock {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0284c7;
+  margin: 0 0 14px 0;
+}
+
+/* Key Features List */
+.product-card h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 6px 0;
+}
+
+.product-card ul {
+  margin: 0 0 18px 0;
+  padding-left: 18px;
+  color: #475569;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.product-card ul li {
+  margin-bottom: 4px;
+}
+
+/* Action Buttons (Pinned to Bottom of Card) */
+.action-buttons {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.action-buttons button {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.action-buttons button:active {
+  transform: scale(0.98);
+}
+
+.btn-cart {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.btn-cart:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-buy {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-buy:hover {
+  background-color: #1d4ed8;
+}
