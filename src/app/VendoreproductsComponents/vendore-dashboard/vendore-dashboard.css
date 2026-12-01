@@ -1,0 +1,93 @@
+:host {
+  display: block;
+  max-width: 1140px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.products-table th,
+.products-table td {
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+.products-table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.products-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.desc {
+  margin: 0 0 0.35rem;
+  line-height: 1.45;
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+.bullets li {
+  margin-bottom: 0.2rem;
+}
+
+.empty-message {
+  padding: 1.5rem;
+  text-align: center;
+  color: #4b5563;
+  background-color: #f9fafb;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+}
+
+.vendorbutton{
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.vendorEdit{
+  border: none;
+  background-color: rgb(78, 245, 78);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.vendorDelete{
+  border: none;
+  background-color: red;
+  padding: 10px;
+  border-radius: 10px;
+}

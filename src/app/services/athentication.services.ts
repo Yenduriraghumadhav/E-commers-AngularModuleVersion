@@ -89,6 +89,7 @@ export class AthenticationServices {
             finalize(() => {
                 this.clearnlocalstorage();
                 this.roleSubject.next(null);
+                window.location.reload();
                 this.routers.navigate(["/userLogin"]);
             }),
             catchError((error: HttpErrorResponse) => {
@@ -132,10 +133,13 @@ export class AthenticationServices {
     }
 
     vendoreLogout(): Observable<any> {
-        return this.http.post(`${this.baseUrl}/vendorelogout`, {}, { withCredentials: true }).pipe(
+        return this.http.post(`${this.baseUrl}/vendorelogout`,null,{withCredentials : true}).pipe(
             finalize(() => {
-                this.clearnlocalstorage();
+                this.vendorelocalstorage();
                 this.roleSubject.next(null);
+                window.location.reload();
+                this.routers.navigate(['/vendoLogin']);
+
             }),
             catchError((error: HttpErrorResponse) => {
                 if (error.status === 401 || error.status === 422) {

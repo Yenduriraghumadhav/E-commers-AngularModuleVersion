@@ -1,1 +1,42 @@
-<p>vendore-dashboard works!</p>
+<section class="products-container" *ngIf="productData && productData.length > 0; else emptyState">
+  <div class="table-wrapper">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Product Name</th>
+          <th>Brand</th>
+          <th>Category</th>
+          <th>Description &amp; Highlights</th>
+          <th>Price</th>
+          <th>MRP</th>
+          <th>Qty</th>
+          <th>Buttons</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of productData; trackBy: trackByProductId">
+          <td data-label="Product Name"><strong>{{ item.product_name }}</strong></td>
+          <td data-label="Brand">{{ item.brand_name }}</td>
+          <td data-label="Category">{{ item.category }}</td>
+          <td data-label="Description &amp; Highlights">
+            <p class="desc">{{ item.description }}</p>
+            <ul class="bullets" *ngIf="getBullets(item.bullet_points).length > 0">
+              <li *ngFor="let point of getBullets(item.bullet_points)">{{ point }}</li>
+            </ul>
+          </td>
+          <td data-label="Price">₹{{ item.product_price }}</td>
+          <td data-label="MRP">₹{{ item.product_mrp }}</td>
+          <td data-label="Qty">{{ item.product_quantity }}</td>
+          <div class="vendorbutton">
+            <button type="button" class="vendorEdit">Edit</button>
+            <button type="button" class="vendorDelete">Delete</button>
+          </div>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<ng-template #emptyState>
+  <p class="empty-message">No products available to display.</p>
+</ng-template>
