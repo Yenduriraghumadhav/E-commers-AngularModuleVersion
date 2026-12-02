@@ -42,10 +42,8 @@ export class AuthGuard implements CanActivate {
     if (expectedRole && Role?.toLocaleLowerCase() === expectedRole.toLocaleLowerCase()){
       if (Role?.toLocaleLowerCase() === "vendor"){
         console.log("AuthGard Role Navigation:",Role)
-        // this.routes.navigate(["/vendoreProducts"]);
       }else{
         console.log("AuthGard Role Navigation:",Role)
-        // this.routes.navigate(["/productsPage"]);
       }
     }
     return true;
