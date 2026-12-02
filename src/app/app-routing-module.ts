@@ -17,6 +17,7 @@ import { UserForgotpassword } from './Athentication/user-forgotpassword/user-for
 import { VendorForgotpassword } from './Athentication/vendor-forgotpassword/vendor-forgotpassword';
 import { VendorSignUp } from './Athentication/vendor-sign-up/vendor-sign-up';
 import { VendorBussinesDetails } from './VendoreproductsComponents/vendor-bussines-details/vendor-bussines-details';
+import { ErrorHandlingComponent } from './error-handling-component/error-handling-component';
 // import { VendoreNavbar } from './Vendoreproducts/vendore-navbar/vendore-navbar';
 // import { UserNavbar } from './products/user-navbar/user-navbar';
 
@@ -30,6 +31,7 @@ const routes: Routes = [
   { path : "vendoSignup", component : VendorSignUp},
   { path : "userForgotpassword", component : UserForgotpassword},
   { path : "vendorForgotpassword", component : VendorForgotpassword},
+  { path : "errorHandler", component : ErrorHandlingComponent},
 
   // ------------------------------------user pages-----------------------------------------------------: 
 

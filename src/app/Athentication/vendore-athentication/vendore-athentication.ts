@@ -27,7 +27,7 @@ export class VendoreAthentication {
       next: (res) => {
         this.loading = false;
         console.log("login successfully", res);
-        this.routes.navigate(["/singleProduct"])
+        this.routes.navigate(["/dashboard"])
       }, error: (err) => {
         this.loading = false;
         this.errorMessage = err.error?.detail || 'Login failed';

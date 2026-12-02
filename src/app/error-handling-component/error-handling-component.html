@@ -1,0 +1,24 @@
+<div *ngIf="message" class="alert" [ngClass]="'alert--' + type" role="alert">
+  <span class="alert__message">{{ message }}</span>
+
+  <div class="alert__actions">
+    <button
+      *ngIf="showRetry"
+      type="button"
+      class="alert__btn alert__btn--retry"
+      (click)="onRetry()"
+    >
+      {{ retryLabel }}
+    </button>
+
+    <button
+      *ngIf="dismissible"
+      type="button"
+      class="alert__btn alert__btn--close"
+      aria-label="Dismiss message"
+      (click)="onDismiss()"
+    >
+      &times;
+    </button>
+  </div>
+</div>

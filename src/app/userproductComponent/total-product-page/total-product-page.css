@@ -150,3 +150,26 @@ h2 {
   margin-top: 4px;
   white-space: nowrap;
 }
+
+.serachfeild{
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.inputdeildsearch{
+  padding: 10px;
+  width: 220px;
+  height: 30px;
+  border: 2px solid black;
+  border-radius: 5px;
+}
+
+.searchbtn{
+  width: 100px;
+  height: 50px;
+  border-radius: 5px;
+  border: none;
+  background-color: #2563eb;
+}

@@ -61,6 +61,7 @@ export class OrderTracking implements OnInit {
     this.orders.CancelingOrders(deleteingDta).subscribe({
       next: ((response) => {
         console.log("response : ", response);
+        this.loadOrderData();
         this.lazyLoading = false;
       }),
       error: ((error) => {

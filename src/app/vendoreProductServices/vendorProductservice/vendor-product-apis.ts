@@ -27,6 +27,48 @@ export class VendorProductAPIS {
                 if(error.status === 401 || error.status === 422){
                     this.router.navigate(["/vendorLogin"]);
                     this.authFile.vendoreLogout();
+                    window.location.reload();
+                }
+                return throwError(() => error);
+            })
+        )
+    }
+
+    vendorproductDELETEApi(productId : string){
+        const productIDS = productId.trim();
+        const email = this.authFile.getUserEmail() || "";
+        const sellerID = this.authFile.getsellerId() || "";
+        const param = new HttpParams().set("email",email);
+        const body = {
+            sellerId : sellerID,
+            productId : productIDS
+        }
+
+        return this.http.delete(`${this.baseUrl}/vendorProductDelete`,{params : param, body : body, withCredentials : true}).pipe(
+            catchError((error : HttpErrorResponse) => {
+                if(error.status === 401 || error.status === 422){
+                    this.router.navigate(['/vendoLogin']);
+                    this.authFile.vendoreLogout();
+                    window.location.reload();
+                }
+                return throwError(() => error);
+            })
+        )
+    }
+
+    vendorEDITApi(vendorData : any, productId : string){
+        const productIDNumber = productId.trim();
+        const email = this.authFile.getUserEmail() || "";
+        const sellerids = this.authFile.getsellerId() || "";
+        const param = new HttpParams().set("email",email).set("sellerids",sellerids).set("productId",productIDNumber);
+        const body = vendorData;
+
+        return this.http.put(`${this.baseUrl}/vendoreProductedit`,body,{params : param, withCredentials : true}).pipe(
+            catchError((error : HttpErrorResponse) => {
+                if(error.status === 401 || error.status === 422){
+                    this.router.navigate(['/vendorLogin']);
+                    this.authFile.vendoreLogout();
+                    window.location.reload();
                 }
                 return throwError(() => error);
             })

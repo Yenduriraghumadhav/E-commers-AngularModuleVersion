@@ -29,6 +29,7 @@ import { VendorSignUp } from './Athentication/vendor-sign-up/vendor-sign-up';
 import { UserForgotpassword } from './Athentication/user-forgotpassword/user-forgotpassword';
 import { VendorForgotpassword } from './Athentication/vendor-forgotpassword/vendor-forgotpassword';
 import { VendorBussinesDetails } from './VendoreproductsComponents/vendor-bussines-details/vendor-bussines-details';
+import { ErrorHandlingComponent } from './error-handling-component/error-handling-component';
 @NgModule({
   declarations: [
     App,
@@ -50,6 +51,7 @@ import { VendorBussinesDetails } from './VendoreproductsComponents/vendor-bussin
     UserForgotpassword,
     VendorForgotpassword,
     VendorBussinesDetails,
+    ErrorHandlingComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule, CommonModule],
   providers: [
